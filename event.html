@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Management Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .confirmation { display: none; }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navigation Bar -->
+  <nav class="bg-blue-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold">EventPortal</div>
+      <div class="space-x-6 text-sm sm:text-base">
+        <a href="#events" class="hover:underline">Events</a>
+        <a href="#register" class="hover:underline">Register</a>
+        <a href="#contact" class="hover:underline">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-white">
+    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6" alt="Event Banner" class="w-full h-64 object-cover" />
+    <div class="text-center py-10 px-4">
+      <h1 class="text-4xl font-bold text-gray-800">Join Our Exclusive Events!</h1>
+      <p class="text-lg text-gray-600 mt-2">Book your spot now and be part of something memorable.</p>
+    </div>
+  </header>
+
+  <!-- Event Details -->
+  <section id="events" class="max-w-6xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Upcoming Events</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-lg shadow p-4">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" class="rounded-lg w-full h-48 object-cover" />
+        <h3 class="text-xl font-semibold mt-4">Tech Summit 2025</h3>
+        <p class="text-gray-600">📅 September 10, 2025 | 📍 San Francisco, CA</p>
+        <p class="text-sm mt-2 text-gray-500">Explore the future of AI, Web3, and next-gen development tools at the largest tech conference of the year.</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" class="rounded-lg w-full h-48 object-cover" />
+        <h3 class="text-xl font-semibold mt-4">Startup Connect</h3>
+        <p class="text-gray-600">📅 October 3, 2025 | 📍 New York, NY</p>
+        <p class="text-sm mt-2 text-gray-500">Network with investors and entrepreneurs. Pitch your startup and win exciting prizes!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+  <section id="register" class="bg-white py-12 px-6">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Register Now</h2>
+      <form id="registrationForm" class="space-y-6 bg-gray-50 p-6 rounded shadow">
+        <div>
+          <label class="block mb-1 text-gray-700">Full Name</label>
+          <input type="text" required class="w-full border rounded px-3 py-2" />
+        </div>
+        <div>
+          <label class="block mb-1 text-gray-700">Email Address</label>
+          <input type="email" required class="w-full border rounded px-3 py-2" />
+        </div>
+        <div>
+          <label class="block mb-1 text-gray-700">Select Event</label>
+          <select required class="w-full border rounded px-3 py-2">
+            <option value="">-- Choose an event --</option>
+            <option>Tech Summit 2025</option>
+            <option>Startup Connect</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="w-full bg-blue-700 text-white font-semibold py-2 rounded hover:bg-blue-800 transition">
+            Submit Registration
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmation Message -->
+      <div id="confirmationMessage" class="confirmation mt-6 p-4 bg-green-100 text-green-800 rounded text-center">
+        ✅ Registration successful! We'll contact you shortly with event updates.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-blue-900 text-white text-center py-6 mt-10">
+    <p>&copy; 2025 EventPortal Inc. | Contact: support@eventportal.com</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('confirmationMessage').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
